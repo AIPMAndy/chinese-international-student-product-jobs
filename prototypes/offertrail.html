@@ -54,4 +54,25 @@ function exportRecord(){const a=apps[selected],t=zonedTime(a.local,a.zone);const
 function render(){renderCards();renderForm();renderResult();}
 $('reset').onclick=()=>{apps=structuredClone(initial).map(a=>({...a,review_status:'blocked',last_checked:null}));selected=0;hasRun=false;render();$('result').innerHTML='<p class="caption" role="status">演示已重置。所有样本回到初始状态。</p>';};
 render();
+(() => {
+  const languageKey='chinese-international-student-product-jobs:locale';
+  let pref;
+  try {pref=sessionStorage.getItem(languageKey+':visit')||localStorage.getItem(languageKey);}catch{}
+  if((pref || (/^zh/i.test(navigator.language)?'zh':'en'))!=='en')return;
+  const back=document.querySelector('header a');
+  back.textContent='← All chapters';
+  back.hash='chapters';
+  back.lang='en';
+  const label=document.querySelector('.badge');
+  label.lang='en';
+  label.textContent='Practice only';
+  const intro=document.querySelector('.intro');
+  intro.lang='en';
+  intro.querySelector('h1').textContent='Ready to apply?';
+  intro.querySelector('p').textContent='Choose a fictional application. Check its deadline, time zone and missing documents. Leave uncertain details open. The form and its sample notes are in Chinese. Nothing is submitted.';
+  const reset=document.querySelector('#reset');
+  reset.textContent='Reset demo';
+  reset.lang='en';
+})();
+
 </script></body></html>

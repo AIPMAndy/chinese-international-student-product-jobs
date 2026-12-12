@@ -20,7 +20,7 @@ async function main() {
   const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
   try{
     for(const width of [360,390,1280]){
-      const context=await browser.newContext({viewport:{width,height:840},acceptDownloads:true});
+      const context=await browser.newContext({locale:'zh-CN',viewport:{width,height:840},acceptDownloads:true});
       const page=await context.newPage();
       const response=await page.goto(ORIGIN,{waitUntil:'networkidle'});
       assert.equal(response.status(),200);
