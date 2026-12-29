@@ -82,12 +82,12 @@ if not business:
         for url in links:
             if not url.startswith(base):
                 continue
-            rel = url[len(base):] or "index.html"
+            rel = url[len(base):].split("#")[0].split("?")[0] or "index.html"
             target = (site / rel).resolve()
             check(target.is_relative_to(site.resolve()) and target.is_file(), "llms.txt invalid local target " + rel)
             # read/ pages are intentionally source-document previews, not primary sitemap entries.
             if rel.endswith(".html") and not rel.startswith("read/"):
-                check(url in locs, "llms.txt primary HTML target absent from sitemap " + url)
+                check((base if rel == "index.html" else base + rel) in locs, "llms.txt primary HTML target absent from sitemap " + url)
     except (OSError, UnicodeError) as exc:
         errors.append("llms.txt unavailable or invalid: " + str(exc))
 homepage = (site / "index.html").read_text(encoding="utf-8")
