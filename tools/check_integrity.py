@@ -176,6 +176,10 @@ def check_sources(files: list[Path]) -> dict[Path, str]:
                     continue
                 target, fragment = result
                 COUNTS["source_local_links"] += 1
+                if not target.exists() and target.is_relative_to(ROOT):
+                    published = DIST / target.relative_to(ROOT)
+                    if published.exists():
+                        target = published
                 if not target.exists():
                     issue("markdown_local_link", path, f"Missing target: {relative(target)}")
                 if fragment:
