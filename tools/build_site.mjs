@@ -25,6 +25,7 @@ const evidenceRecords=JSON.parse(read('research/jobs-sources.json'));
 fs.mkdirSync(DIST,{recursive:true});
 // The source-controlled index must survive a clean build, not just Pages deployment.
 fs.copyFileSync(path.join(ROOT,'llms.txt'),path.join(DIST,'llms.txt'));
+for (const asset of ["for-agents.html", "for-agents.md", "task.json", "example-note.css"]) fs.copyFileSync(path.join(ROOT,asset),path.join(DIST,asset));
 function write(file,content){const out=path.join(DIST,file);fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,content);}
 function copyDir(source,target){if(!fs.existsSync(source))return;fs.mkdirSync(target,{recursive:true});for(const ent of fs.readdirSync(source,{withFileTypes:true})){if(['pdf-pages','pdf-contact-sheets','browser-artifacts','__pycache__'].includes(ent.name))continue;const src=path.join(source,ent.name),dst=path.join(target,ent.name);if(ent.isDirectory())copyDir(src,dst);else fs.copyFileSync(src,dst);}}
 function allFiles(dir){if(!fs.existsSync(path.join(ROOT,dir)))return[];return fs.readdirSync(path.join(ROOT,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?allFiles(`${dir}/${e.name}`):[`${dir}/${e.name}`]);}
@@ -57,7 +58,7 @@ if(fs.existsSync(path.join(ROOT,'verification/VALIDATION.md')))verify+=markdown(
 verify+='<h2>可下载的检查记录</h2>'+list(allFiles('verification').filter(x=>/\.(json|md)$/.test(x)));
 write('verification.html',readerPage('验证记录',verify,'verification.html'));
 write('sources-workbench.html',readerPage('岗位来源复核工作台',renderSourceAudit(esc,evidenceRecords),'sources-workbench.html').replace('</body>','<script src="assets/source-review.js" defer></script></body>'));
-write('prototype.html',read('prototypes/offertrail.html').replace('href="../index.html"','href="index.html"'));
+write('prototype.html',read('prototypes/offertrail.html').replace('</head>', '<link rel="canonical" href="'+ORIGIN+'/prototype.html"></head>').replace('href="../index.html"','href="index.html"'));
 copyDir(path.join(ROOT,'assets'),path.join(DIST,'assets'));
 // Web v2: independent HTML homepage, while preserving all handbook chapter pages.
 write('index.html',ensureSocial(fs.readFileSync(path.join(ROOT,'site/home.html'),'utf8')));
@@ -66,8 +67,8 @@ copyDir(path.join(ROOT,'downloads'),path.join(DIST,'downloads'));
 copyDir(path.join(ROOT,'.github'),path.join(DIST,'files','.github'));
 for(const f of ['LICENSE',...rootDocs])if(fs.existsSync(path.join(ROOT,f)))fs.copyFileSync(path.join(ROOT,f),path.join(DIST,'files',f));
 write('.nojekyll','');
-const urls=['', 'resources.html','prototype.html','verification.html','sources-workbench.html',...chapters.map(c=>c.route)];
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>`<url><loc>${ORIGIN}/${u}</loc><lastmod>${u==='sources-workbench.html'?'2026-11-19':DATE}</lastmod></url>`).join('')+'</urlset>');
+const urls=['','for-agents.html', 'resources.html','prototype.html','verification.html','sources-workbench.html',...chapters.map(c=>c.route)];
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>`<url><loc>${ORIGIN}/${u}</loc><lastmod>${['','for-agents.html','prototype.html'].includes(u)?'2026-12-29':u==='sources-workbench.html'?'2026-11-19':DATE}</lastmod></url>`).join('')+'</urlset>');
 write('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 write('404.html',shell('页面未找到','返回产品求职攻略',`<main class="container" id="main" style="padding:80px 24px"><h1>这页没有找到。</h1><p><a href="index.html">返回攻略首页</a>，或从章节目录继续阅读。</p></main>`,'404.html'));
 fs.writeFileSync(path.join(ROOT,'verification/site-build.json'),JSON.stringify({version:VERSION,checked:DATE,chapters:chapters.length,template_files:templateFiles.length,example_files:exampleFiles.length,source_records:sources().length,unique_source_urls:uniqueSources,site_origin:ORIGIN},null,2)+'\n');

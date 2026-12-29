@@ -9,6 +9,22 @@
 - 语言：中文（zh-CN）
 - 最近更新：2026-11-25
 
+## 只读示例 · 产品实习与校招 · 作品集
+
+- [问题与答案](https://aipmandy.github.io/chinese-international-student-product-jobs/for-agents.html#answer) 用户中途退出，OfferTrail 的正确完成率怎么算？
+- [演算说明与来源](https://aipmandy.github.io/chinese-international-student-product-jobs/for-agents.md)
+- [输入、预期输出与错误样例](https://aipmandy.github.io/chinese-international-student-product-jobs/task.json)
+
+退出仍计入有效尝试，主持人演示要排除。假设有一次独立无关键错误完成、一次退出、一次演示，M01 就是 1 ÷ 2 = 50%。原表的实际结果仍为“未采集”。
+
+采用 2026-11-13 版指标表。三次记录仅供演算，不能当成用户研究、上线提升或总体表现。 示例复核日期为 2026-12-29。按静态文件阅读，无需登录或提交数据。原文缺失时请说明缺口，不要补造结论。
+
+## 复核路径
+
+- [M01 指标定义与排除规则](https://aipmandy.github.io/chinese-international-student-product-jobs/read/examples-offertrail-metrics.html)
+- [OfferTrail 教学原型](https://aipmandy.github.io/chinese-international-student-product-jobs/prototype.html)
+- [从问题到验证的完整案例](https://aipmandy.github.io/chinese-international-student-product-jobs/chapters/06-end-to-end-case.html)
+
 ## 这是什么
 
 产品实习、APM / 毕业生项目与正式产品岗位：从真实 JD 到作品集、模板和 PDF。

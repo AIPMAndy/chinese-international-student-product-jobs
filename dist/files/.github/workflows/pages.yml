@@ -51,9 +51,32 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
+      - name: Wait for current attempt artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '[.artifacts[] | select(.expired == false)] | length'); then
+              if [ "$count" = 1 ]; then
+                echo "Current attempt artifact is visible: $ARTIFACT_NAME"
+                exit 0
+              elif [ "$count" -gt 1 ]; then
+                echo "Unexpected duplicate artifacts: $ARTIFACT_NAME" >&2
+                exit 1
+              fi
+            fi
+            echo "Waiting for artifact visibility ($attempt/12)"
+            sleep 5
+          done
+          echo "Current attempt artifact was not visible within the bounded retry window" >&2
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify published HTML, assets and downloads
         env:
           LIVE_URL: ${{ steps.deployment.outputs.page_url }}
@@ -67,7 +90,7 @@ jobs:
           from urllib.request import Request, urlopen
 
           base = os.environ['LIVE_URL'].rstrip('/') + '/'
-          paths = ["index.html","chapters/00-start-here.html","assets/home.css","assets/home.js","downloads/product-jobs-guide-v1.0.0.pdf","downloads/product-jobs-workbook-v1.0.0.zip","downloads/product-jobs-source-v1.0.0.zip"]
+          paths = ["index.html","chapters/00-start-here.html","sources-workbench.html","assets/home.css","assets/home.js","assets/site.css","assets/source-review.js","robots.txt","sitemap.xml","llms.txt","downloads/product-jobs-guide-v1.0.0.pdf","downloads/product-jobs-workbook-v1.0.0.zip","downloads/product-jobs-source-v1.0.0.zip"]
           for path in paths:
               expected = (Path('dist') / path).read_bytes()
               expected_hash = hashlib.sha256(expected).hexdigest()
