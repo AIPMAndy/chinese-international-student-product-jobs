@@ -119,3 +119,7 @@ PDF 的可重复构建说明见 [PUBLISH.md](PUBLISH.md)。浏览器原型仅在
 免费正文、模板、样例和 PDF 完整开放。咨询承接岗位定位、作品集诊断和模拟面试；不承诺录用或涨薪。联系前请准备目标地区、毕业月份、3 条 JD 和当前作品。
 
 代码 MIT；原创内容 CC BY 4.0。见 [LICENSE](LICENSE) 和 [内容许可](CONTENT_LICENSE.md)。
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
